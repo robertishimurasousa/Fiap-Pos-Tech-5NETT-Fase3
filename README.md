@@ -276,11 +276,10 @@ docs/entrega/             PDF de apresentação e links da entrega acadêmica
 
 ## Demonstração em vídeo
 
-
-- [Assistir ao vídeo no Screencast](https://app.screencast.com/sepbwjcUpLf23)
+- [Assistir ao vídeo no YouTube](https://youtu.be/ZqFvchXaAxk)
 - [Abrir ou baixar o PDF de entrega](docs/entrega/FIAP-5NETT-Fase3-Entrega.pdf)
 
-O vídeo está hospedado no Screencast devido ao limite de tamanho para upload na plataforma da Pós Tech. O PDF reúne o endereço do repositório, o acesso ao vídeo e os links das evidências públicas.
+O PDF reúne o endereço do repositório, o acesso ao vídeo e os links das evidências públicas.
 
 A demonstração segue esta sequência e pode ser acompanhada com o conteúdo público deste repositório:
 
