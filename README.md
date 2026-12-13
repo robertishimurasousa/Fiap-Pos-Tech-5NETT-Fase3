@@ -63,9 +63,9 @@ Resposta HTTP `200`:
 
 ## Executar localmente
 
-Pré-requisitos: Docker com Compose **ou** SDK .NET 10, além de OpenSSL para o comando abaixo. O SDK compatível está definido em [`global.json`](global.json).
+Escolha o [Dev Container](#com-o-dev-container-no-vs-code), o Docker Compose ou o SDK .NET 10. O SDK compatível está definido em [`global.json`](global.json).
 
-O modelo [`.env.example`](.env.example) documenta as variáveis da API e a porta local. Para criar o `.env` na raiz com dois valores aleatórios independentes já preenchidos, execute este comando uma vez em um clone novo:
+O modelo [`.env.example`](.env.example) documenta as variáveis da API e a porta local. O Dev Container cria o `.env` na raiz automaticamente se ele ainda não existir. Para criá-lo manualmente com OpenSSL antes de usar o Compose ou o SDK, execute na raiz do clone:
 
 ```sh
 (umask 077; set -C; printf 'ESCOLA_JWT_CHAVE=%s\nESCOLA_JWT_CODIGO=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env)
@@ -75,9 +75,18 @@ O `.env` é local e está ignorado pelo Git. `ESCOLA_JWT_CHAVE` assina os tokens
 
 ### Com o Dev Container no VS Code
 
-Com o Docker em execução e a extensão **Dev Containers** instalada, abra a raiz do repositório no VS Code e execute **Dev Containers: Reopen in Container**. O [Dev Container](.devcontainer/devcontainer.json) usa a [imagem .NET 10](https://github.com/robertishimurasousa/dev-environments/tree/main/dotnet), restaura os pacotes de `Escola.slnx` e encaminha a porta 5080. Para baixar a imagem mais recente, execute **Dev Containers: Rebuild Container**.
+Com o Docker em execução, abra a raiz do repositório no VS Code e execute **Dev Containers: Reopen in Container**. A [inicialização](.devcontainer/initialize.sh) usa `sh` no host e precisa de OpenSSL para gerar credenciais em um clone novo. Ela preserva qualquer `.env` existente.
 
-No terminal do container, execute `dotnet test Escola.slnx` para testar sem credenciais. Para iniciar a API, crie o `.env` com o comando acima se ele ainda não existir e siga [Com o SDK .NET](#com-o-sdk-net) no mesmo terminal. Abra [Scalar](http://127.0.0.1:5080/scalar/v1) no navegador do host. Para usar o Docker Compose como alternativa, execute os comandos no host.
+O [Dev Container](.devcontainer/devcontainer.json) usa a [imagem .NET 10](https://github.com/robertishimurasousa/dev-environments/tree/main/dotnet), restaura `Escola.slnx` e encaminha a porta 5080. No terminal integrado, execute a partir da raiz:
+
+```sh
+cd src/Escola.Api
+dotnet run
+```
+
+Abra o [Scalar](http://127.0.0.1:5080/scalar/v1) no navegador do host. A API roda em Development. Para testar sem iniciar a API, execute `dotnet test Escola.slnx` na raiz.
+
+O Docker lê o `.env` ao criar o container. O VS Code e a CLI `devcontainer exec` mapeiam `ESCOLA_JWT_CHAVE` e `ESCOLA_JWT_CODIGO` para `Jwt__ChaveAssinatura` e `Jwt__CodigoAcesso`. Use valores sem aspas, um por linha. Mantenha apenas as variáveis locais deste projeto no arquivo. Após alterar o `.env` ou para baixar a imagem mais recente, execute **Dev Containers: Rebuild Container**.
 
 ### Com Docker Compose
 
