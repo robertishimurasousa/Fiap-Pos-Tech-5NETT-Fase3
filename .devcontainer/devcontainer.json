@@ -1,0 +1,24 @@
+{
+  "name": "FIAP 5NETT • Fase 3 • Escola API",
+  "image": "ghcr.io/robertishimurasousa/dev-dotnet:latest",
+  "runArgs": ["--name", "dev-fiap-pos-tech-5nett-fase3", "--pull=always"],
+  "postCreateCommand": "dotnet restore Escola.slnx",
+  "waitFor": "postCreateCommand",
+  "containerEnv": {
+    "TZ": "America/Sao_Paulo"
+  },
+  "forwardPorts": [5080],
+  "portsAttributes": {
+    "5080": {
+      "label": "Escola API",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "dotnet.defaultSolution": "Escola.slnx"
+      }
+    }
+  }
+}

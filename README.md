@@ -73,6 +73,12 @@ O modelo [`.env.example`](.env.example) documenta as variáveis da API e a porta
 
 O `.env` é local e está ignorado pelo Git. `ESCOLA_JWT_CHAVE` assina os tokens; `ESCOLA_JWT_CODIGO` permite obtê-los no ambiente educacional de demonstração. A emissão local fica disponível somente em Development.
 
+### Com o Dev Container no VS Code
+
+Com o Docker em execução e a extensão **Dev Containers** instalada, abra a raiz do repositório no VS Code e execute **Dev Containers: Reopen in Container**. O [Dev Container](.devcontainer/devcontainer.json) usa a [imagem .NET 10](https://github.com/robertishimurasousa/dev-environments/tree/main/dotnet), restaura os pacotes de `Escola.slnx` e encaminha a porta 5080. Para baixar a imagem mais recente, execute **Dev Containers: Rebuild Container**.
+
+No terminal do container, execute `dotnet test Escola.slnx` para testar sem credenciais. Para iniciar a API, crie o `.env` com o comando acima se ele ainda não existir e siga [Com o SDK .NET](#com-o-sdk-net) no mesmo terminal. Abra [Scalar](http://127.0.0.1:5080/scalar/v1) no navegador do host. Para usar o Docker Compose como alternativa, execute os comandos no host.
+
 ### Com Docker Compose
 
 ```sh
