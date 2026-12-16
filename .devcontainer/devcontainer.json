@@ -1,25 +1,25 @@
 {
   "name": "FIAP 5NETT • Fase 3 • Escola API",
-  "image": "ghcr.io/robertishimurasousa/dev-dotnet:latest",
-  "initializeCommand": ["sh", ".devcontainer/initialize.sh"],
-  "runArgs": [
-    "--name", "dev-fiap-pos-tech-5nett-fase3",
-    "--pull=always",
-    "--env-file", "${localWorkspaceFolder}/.env"
+  "dockerComposeFile": "compose.yaml",
+  "service": "pos-tech-5nett-fase3",
+  "runServices": [
+    "pos-tech-5nett-fase3"
+  ],
+  "shutdownAction": "none",
+  "workspaceFolder": "/workspaces/fiap-pos-tech-5nett-fase3",
+  "initializeCommand": [
+    "sh",
+    ".devcontainer/initialize.sh"
   ],
   "postCreateCommand": "dotnet restore Escola.slnx",
   "waitFor": "postCreateCommand",
-  "containerEnv": {
-    "TZ": "America/Sao_Paulo",
-    "ASPNETCORE_ENVIRONMENT": "Development",
-    "ASPNETCORE_URLS": "http://127.0.0.1:5080",
-    "Escola__EnderecoLocal": "http://127.0.0.1:5080"
-  },
   "remoteEnv": {
     "Jwt__ChaveAssinatura": "${containerEnv:ESCOLA_JWT_CHAVE}",
     "Jwt__CodigoAcesso": "${containerEnv:ESCOLA_JWT_CODIGO}"
   },
-  "forwardPorts": [5080],
+  "forwardPorts": [
+    5080
+  ],
   "portsAttributes": {
     "5080": {
       "label": "Escola API",

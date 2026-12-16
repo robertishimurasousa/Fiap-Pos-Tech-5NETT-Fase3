@@ -1,0 +1,21 @@
+name: fiap
+
+services:
+  pos-tech-5nett-fase3:
+    image: ghcr.io/robertishimurasousa/dev-dotnet:latest
+    pull_policy: always
+    container_name: dev-fiap-pos-tech-5nett-fase3
+    user: vscode
+    init: true
+    command: sleep infinity
+    network_mode: bridge
+    volumes:
+      - ../:/workspaces/fiap-pos-tech-5nett-fase3
+    env_file:
+      - path: ../.env
+        format: raw
+    environment:
+      TZ: America/Sao_Paulo
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://127.0.0.1:5080
+      Escola__EnderecoLocal: http://127.0.0.1:5080
