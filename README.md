@@ -77,7 +77,7 @@ O `.env` é local e está ignorado pelo Git. `ESCOLA_JWT_CHAVE` assina os tokens
 
 Com o Docker em execução, abra a raiz do repositório no VS Code e execute **Dev Containers: Reopen in Container**. A [inicialização](.devcontainer/initialize.sh) usa `sh` no host e precisa de OpenSSL para gerar credenciais em um clone novo. Ela preserva qualquer `.env` existente.
 
-O [Dev Container](.devcontainer/devcontainer.json) usa a [imagem .NET 10](https://github.com/robertishimurasousa/dev-environments/tree/main/dotnet), restaura `Escola.slnx` e encaminha a porta 5080. No terminal integrado, execute a partir da raiz:
+O [Dev Container](.devcontainer/devcontainer.json) usa a [imagem .NET 10](https://github.com/robertishimurasousa/dev-environments/tree/main/dotnet), restaura `Escola.slnx` e encaminha a porta 5080. O [Compose de desenvolvimento](.devcontainer/compose.yaml) agrupa `dev-fiap-pos-tech-5nett-fase3` em `fiap` no Docker Desktop. Fechar o VS Code mantém o contêiner ativo. Para parar apenas esta fase, execute `docker stop dev-fiap-pos-tech-5nett-fase3` no host. No terminal integrado, execute a partir da raiz:
 
 ```sh
 cd src/Escola.Api
